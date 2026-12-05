@@ -1,20 +1,28 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 type MenuCardProps = {
   name: string;
   price: number;
   details?: string;
+  onPress: () => void;
 };
 
-export default function MenuCard({ name, price, details }: MenuCardProps) {
+export default function MenuCard({
+  name,
+  price,
+  details,
+  onPress,
+}: MenuCardProps) {
   return (
-    <View style={styles.card}>
-      <Text style={styles.name}>{name}</Text>
+    <TouchableOpacity onPress={onPress} activeOpacity={0.7}>
+      <View style={styles.card}>
+        <Text style={styles.name}>{name}</Text>
 
-      <Text style={styles.price}>Rs. {price}</Text>
+        <Text style={styles.price}>Rs. {price}</Text>
 
-      <Text style={styles.details}>{details || "No details yet"}</Text>
-    </View>
+        <Text style={styles.details}>{details || "No details yet"}</Text>
+      </View>
+    </TouchableOpacity>
   );
 }
 
