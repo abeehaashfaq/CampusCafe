@@ -1,11 +1,36 @@
 import { FlatList, StyleSheet, Text, View } from "react-native";
 
+import MenuCard from "../components/MenuCard";
+
 const menuItems = [
-  { id: "1", name: "Zinger Burger", price: 350 },
-  { id: "2", name: "Chicken Shawarma", price: 200 },
-  { id: "3", name: "French Fries", price: 150 },
-  { id: "4", name: "Club Sandwich", price: 300 },
-  { id: "5", name: "Cold Coffee", price: 180 },
+  {
+    id: "1",
+    name: "Zinger Burger",
+    price: 350,
+    details: "Crispy chicken burger with special sauce",
+  },
+  {
+    id: "2",
+    name: "Chicken Shawarma",
+    price: 200,
+    details: "Fresh shawarma with garlic sauce",
+  },
+  {
+    id: "3",
+    name: "French Fries",
+    price: 150,
+  },
+  {
+    id: "4",
+    name: "Club Sandwich",
+    price: 300,
+    details: "Fresh sandwich with chicken and vegetables",
+  },
+  {
+    id: "5",
+    name: "Cold Coffee",
+    price: 180,
+  },
 ];
 
 export default function HomeScreen() {
@@ -19,10 +44,11 @@ export default function HomeScreen() {
         data={menuItems}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          <View style={styles.menuItem}>
-            <Text style={styles.itemName}>{item.name}</Text>
-            <Text style={styles.price}>Rs. {item.price}</Text>
-          </View>
+          <MenuCard
+            name={item.name}
+            price={item.price}
+            details={item.details}
+          />
         )}
         ListEmptyComponent={
           <Text style={styles.emptyText}>No items found</Text>
@@ -50,23 +76,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     marginBottom: 15,
     color: "#555",
-  },
-  menuItem: {
-    backgroundColor: "#FFFFFF",
-    padding: 18,
-    marginBottom: 12,
-    borderRadius: 10,
-    flexDirection: "row",
-    justifyContent: "space-between",
-  },
-  itemName: {
-    fontSize: 17,
-    fontWeight: "600",
-  },
-  price: {
-    fontSize: 16,
-    color: "#7B3F00",
-    fontWeight: "bold",
   },
   emptyText: {
     textAlign: "center",
